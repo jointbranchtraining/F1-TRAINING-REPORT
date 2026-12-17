@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#c8102e">
+  <title>A1LIA x A1PRIME | F1 Training Attendance Report</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A1</div>
+      <div class="brand-copy">
+        <h1>A1LIA x A1PRIME</h1>
+        <p>TRAINING ATTENDANCE REPORT</p>
+      </div>
+    </div>
+    <span class="portal-label">TRAINOR PORTAL</span>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">TRAINING OPERATIONS</p>
+        <h2>Attendance Report</h2>
+        <p>Manage attendance and session documentation.</p>
+      </div>
+      <div class="date-card">
+        <span>TODAY</span>
+        <strong id="todayDate">Loading...</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h3>Training Session</h3>
+          <p>Select a training date to load its registered attendees.</p>
+        </div>
+      </div>
+      <label for="trainingDate">TRAINING DATE</label>
+      <select id="trainingDate">
+        <option value="">Select a training date</option>
+      </select>
+      <p class="helper">Available training dates will be retrieved from the Training Department system.</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h3>Attendee Attendance</h3>
+          <p id="attendeeCount">No training date selected.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>FULL NAME</th>
+              <th>RECRUITER</th>
+              <th>UNIT MANAGER</th>
+              <th>TIME IN</th>
+              <th>TIME OUT</th>
+              <th>REMARKS (PDF ONLY)</th>
+            </tr>
+          </thead>
+          <tbody id="attendeeTable">
+            <tr>
+              <td colspan="6" class="empty">Select a training date to display attendees.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <h3>Session Documentation</h3>
+          <p>Upload the required photos and record the corresponding time.</p>
+        </div>
+      </div>
+      <div class="documentation-grid">
+        <article class="upload-card">
+          <h4>Morning Session</h4>
+          <label for="morningPhoto">UPLOAD PHOTO</label>
+          <input type="file" id="morningPhoto" accept="image/*">
+          <label for="morningTime">DOCUMENTATION TIME</label>
+          <input type="time" id="morningTime">
+          <img id="morningPreview" class="preview" alt="Morning session preview" hidden>
+        </article>
+
+        <article class="upload-card">
+          <h4>Afternoon Session</h4>
+          <label for="afternoonPhoto">UPLOAD PHOTO</label>
+          <input type="file" id="afternoonPhoto" accept="image/*">
+          <label for="afternoonTime">DOCUMENTATION TIME</label>
+          <input type="time" id="afternoonTime">
+          <img id="afternoonPreview" class="preview" alt="Afternoon session preview" hidden>
+        </article>
+
+        <article class="upload-card">
+          <h4>Chat Box</h4>
+          <label for="chatPhoto">UPLOAD PHOTO</label>
+          <input type="file" id="chatPhoto" accept="image/*">
+          <label for="chatTime">DOCUMENTATION TIME</label>
+          <input type="time" id="chatTime">
+          <img id="chatPreview" class="preview" alt="Chat box preview" hidden>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel report-panel">
+      <div>
+        <h3>Generate Training Report</h3>
+        <p>Generate one combined PDF for the selected training date.</p>
+      </div>
+      <button id="generateReport" disabled>GENERATE TRAINING REPORT</button>
+      <p class="helper status-message" id="reportStatus">Demo mode: backend connection is not configured yet.</p>
+    </section>
+  </main>
+
+  <footer>
+    A1LIA x A1PRIME BRANCH · F1 TRAINING REPORT
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
