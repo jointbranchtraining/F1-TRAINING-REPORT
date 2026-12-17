@@ -4,7 +4,7 @@
 // LIVE GOOGLE SHEETS + GOOGLE DRIVE INTEGRATION
 // ==========================================
 
-const API_URL = "https://f1-training-report.jointbranchtraining.workers.dev";
+const API_URL = "https://f1-training-helper.jointbranchtraining.workers.dev";
 
 // ==========================================
 // TODAY'S DATE
